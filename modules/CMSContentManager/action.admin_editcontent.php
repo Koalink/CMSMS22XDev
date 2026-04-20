@@ -309,7 +309,7 @@ foreach( $tmp as $key ) {
     $orders['TAB_'.$key] = (int)$this->GetPreference('order_TAB_'.$key);
 }
 // position non-standard tabs somewhere near the start of the order
-$deforder = min($orders);
+$deforder = $orders ? min($orders) : 0;
 do {
    ++$deforder;
 } while( in_array($deforder, $orders) );
